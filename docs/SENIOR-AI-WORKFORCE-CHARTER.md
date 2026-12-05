@@ -69,12 +69,16 @@ Every report contains:
 - Credentials must be revocable and rotated; record only secret name and connection status, never secret values.
 
 ## Current implementation truth
-- 19 repositories were enumerated across the two GitHub accounts currently connected in ChatGPT.
-- Repository onboarding tickets have been opened in each repository. These are queued work items, not proof that an agent has executed them.
-- The ONEC dashboard contains an initial cross-project workforce preview. It is not a private, authenticated control plane.
-- No autonomous GitHub coding runtime is currently connected. AppDeploy deployment access for the connected account is expired, and the intended dedicated Supabase account is not connected. Therefore persistent workforce data, authenticated management, secure GitHub token binding and actual background agent execution are not yet active.
-- Do not reuse ONEC's election database for unrelated projects. The workforce needs its own isolated control-plane database and access policies.
-- Until the runtime is connected, use GitHub Issues as the durable assignment register and do not represent role profiles as executing agents.
+- The private Senior AI Workforce Centre is deployed at https://senior-ai-workforce.hatchable.site. The project is private and protected by the platform sign-in wall; do not make it public.
+- Its dedicated PostgreSQL database is provisioned. The first deployment applied the workforce schema and seeded 19 projects, 12 AI role profiles and 19 queued repository-baseline assignments.
+- The dashboard, assignment creation, bounded agent-run endpoint, independent review endpoint, evidence/report storage and owner-controlled merge gate are deployed. API routes are edge-gated to project admins.
+- The AI provider and GitHub fine-grained tokens are declared but have not yet been connected in the project's Setup page. Therefore the agent execution code is deployed but no AI agent run has yet been verified.
+- Agent runs are started on demand from the dashboard and are bounded by a tool-step limit; they are not 24/7 background workers. Every run must store its report and trace.
+- The primary GitHub integration is intended for the 18 demtaiwo1-eng repositories. The optional secondary integration is restricted to boatswaingroup/boatswaingroup.github.io.
+- Code writes require an implementation assignment, explicit owner approval and an approved file-path list. Agents work on ai-workforce branches and open draft pull requests. Independent review and successful matching GitHub Actions runs are required before the owner can merge. Production deployment remains a separate owner action.
+- The ONEC dashboard contains a public-facing link/preview to this private cross-project centre; it is not the private control plane itself.
+- The workforce uses its own Hatchable PostgreSQL database. Do not reuse ONEC's election database or any unrelated project's database.
+- The AI role profiles use 30+ year practice and 200+ product delivery benchmarks as quality standards. They must never claim those are personal human employment or product-delivery histories.
 
 ## Initial project inventory
 See `AI-WORKFORCE-PROJECT-REGISTER.json`. Inventory is based on repositories visible to the two connected GitHub accounts; other accounts or unlisted repositories can be added after access is explicitly connected.
