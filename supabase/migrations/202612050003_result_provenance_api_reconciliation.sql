@@ -129,10 +129,8 @@ alter table public.result_reconciliation_events enable row level security;
 alter table public.collation_snapshots enable row level security;
 
 -- Integration credentials are never stored here; credential_reference points to a managed secret.
-create policy "integration sources visible to authorised reviewers"
-on public.integration_sources for select to authenticated
-using (public.has_workspace_role((select id from public.jurisdictions order by id limit 1),
- array['national_admin','auditor','legal_reviewer']));
+-- integration_sources is service-role managed until a dedicated global integration-admin
+-- scope exists; do not approximate global authority using an arbitrary jurisdiction.
 create policy "result submissions scoped read"
 on public.result_submissions for select to authenticated
 using (public.has_workspace_role(jurisdiction_id,array['national_admin','state_admin','election_officer','observer','party_agent','auditor','legal_reviewer']));
