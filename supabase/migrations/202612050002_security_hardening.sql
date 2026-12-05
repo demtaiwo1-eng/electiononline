@@ -75,8 +75,15 @@ begin
     raise exception 'Original evidence submission fields are immutable';
   end if;
 
+  if old.submitted_by = auth.uid() then
+    raise exception 'Submitters cannot review their own evidence';
+  end if;
+
   if new.review_status not in ('under_review','verified','rejected','disputed') then
     raise exception 'Invalid evidence review transition';
+  end if;
+  if new.visibility = 'public_summary' and new.review_status <> 'verified' then
+    raise exception 'Only verified evidence may be published as a public summary';
   end if;
 
   new.reviewed_by := auth.uid();
@@ -118,8 +125,15 @@ begin
     raise exception 'Original result observation fields are immutable';
   end if;
 
+  if old.submitted_by = auth.uid() then
+    raise exception 'Submitters cannot review their own result observations';
+  end if;
+
   if new.status not in ('reviewed','disputed','matched_to_official_source','superseded') then
     raise exception 'Invalid result review transition';
+  end if;
+  if new.status = 'matched_to_official_source' and new.official_source_url is null then
+    raise exception 'A matched result requires an official source URL';
   end if;
 
   new.reviewed_by := auth.uid();
