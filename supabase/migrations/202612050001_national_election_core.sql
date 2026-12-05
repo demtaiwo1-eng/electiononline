@@ -233,20 +233,29 @@ create policy "national admins manage offices" on public.elective_offices for al
 create policy "read party directory" on public.political_parties for select to anon, authenticated using (true);
 create policy "national admins manage parties" on public.political_parties for all to authenticated using (public.has_workspace_role(null,array['national_admin'])) with check (public.has_workspace_role(null,array['national_admin']));
 create policy "read candidate directory" on public.candidates for select to anon, authenticated using (verification_status='verified');
-create policy "admins manage candidates" on public.candidates for all to authenticated using (public.has_workspace_role(null,array['national_admin','state_admin'])) with check (public.has_workspace_role(null,array['national_admin','state_admin']));
+create policy "admins manage candidates" on public.candidates for all to authenticated
+using (exists (select 1 from public.elections e where e.id=candidates.election_id and public.has_workspace_role(e.jurisdiction_id,array['national_admin','state_admin'])))
+with check (exists (select 1 from public.elections e where e.id=candidates.election_id and public.has_workspace_role(e.jurisdiction_id,array['national_admin','state_admin'])));
 create policy "read polling unit directory" on public.polling_units for select to anon, authenticated using (active=true);
 create policy "admins manage polling units" on public.polling_units for all to authenticated using (public.has_workspace_role(jurisdiction_id,array['national_admin','state_admin'])) with check (public.has_workspace_role(jurisdiction_id,array['national_admin','state_admin']));
 create policy "submitters and reviewers read evidence" on public.evidence_records for select to authenticated using (submitted_by=auth.uid() or public.has_workspace_role(jurisdiction_id,array['national_admin','state_admin','auditor','legal_reviewer']));
 create policy "approved field roles submit evidence" on public.evidence_records for insert to authenticated with check (submitted_by=auth.uid() and public.has_workspace_role(jurisdiction_id,array['national_admin','state_admin','election_officer','observer','party_agent','logistics_officer']));
 create policy "reviewers update evidence" on public.evidence_records for update to authenticated using (public.has_workspace_role(jurisdiction_id,array['national_admin','state_admin','auditor','legal_reviewer'])) with check (public.has_workspace_role(jurisdiction_id,array['national_admin','state_admin','auditor','legal_reviewer']));
 create policy "read reviewed result observations" on public.result_observations for select to anon, authenticated using (status in ('reviewed','matched_to_official_source'));
-create policy "submit own result observations" on public.result_observations for insert to authenticated with check (submitted_by=auth.uid() and public.has_workspace_role(null,array['national_admin','state_admin','observer','party_agent']));
-create policy "review result observations" on public.result_observations for update to authenticated using (public.has_workspace_role(null,array['national_admin','state_admin','auditor'])) with check (public.has_workspace_role(null,array['national_admin','state_admin','auditor']));
+create policy "submit own result observations" on public.result_observations for insert to authenticated
+with check (submitted_by=auth.uid() and exists (
+  select 1 from public.polling_units pu
+  where pu.id=result_observations.polling_unit_id
+    and public.has_workspace_role(pu.jurisdiction_id,array['national_admin','state_admin','observer','party_agent'])
+));
+create policy "review result observations" on public.result_observations for update to authenticated
+using (exists (select 1 from public.polling_units pu where pu.id=result_observations.polling_unit_id and public.has_workspace_role(pu.jurisdiction_id,array['national_admin','state_admin','auditor'])))
+with check (exists (select 1 from public.polling_units pu where pu.id=result_observations.polling_unit_id and public.has_workspace_role(pu.jurisdiction_id,array['national_admin','state_admin','auditor'])));
 create policy "reporters and reviewers read incidents" on public.incident_reports for select to authenticated using (reported_by=auth.uid() or public.has_workspace_role(jurisdiction_id,array['national_admin','state_admin','legal_reviewer']));
 create policy "approved users submit incidents" on public.incident_reports for insert to authenticated with check (reported_by=auth.uid() and public.has_workspace_role(jurisdiction_id,array['national_admin','state_admin','election_officer','observer','party_agent']));
 create policy "reviewers manage incidents" on public.incident_reports for update to authenticated using (public.has_workspace_role(jurisdiction_id,array['national_admin','state_admin','legal_reviewer'])) with check (public.has_workspace_role(jurisdiction_id,array['national_admin','state_admin','legal_reviewer']));
 create policy "auditors read audit events" on public.audit_events for select to authenticated using (public.has_workspace_role(jurisdiction_id,array['national_admin','auditor']));
-create policy "authenticated users append audit events" on public.audit_events for insert to authenticated with check (actor_user_id=auth.uid());
+-- Audit rows are written by trusted server-side functions/triggers only. No client INSERT/UPDATE/DELETE policy is granted.
 
 -- Seed the national root and all 36 states plus FCT. No voter or polling-unit
 -- totals are seeded; those require a sourced official INEC dataset.
