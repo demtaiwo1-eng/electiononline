@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2026-12-06",
+  "scope": "All repositories visible to the two GitHub accounts currently connected in ChatGPT",
+  "status": "inventory_only",
+  "projects": [
+    {
+      "project": "EPHINTA",
+      "repo": "demtaiwo1-eng/Winning-game-",
+      "role": "fullstack"
+    },
+    {
+      "project": "Masses Coalition — public site",
+      "repo": "demtaiwo1-eng/massescoalitionfornigeria.github.io",
+      "role": "product-design"
+    },
+    {
+      "project": "Masses Coalition — news service",
+      "repo": "demtaiwo1-eng/masses-coalition-of-nigeria-news",
+      "role": "backend-data"
+    },
+    {
+      "project": "Masses Coalition — platform",
+      "repo": "demtaiwo1-eng/massescoalitionfornigeria",
+      "role": "fullstack"
+    },
+    {
+      "project": "STEM — audio engine/API",
+      "repo": "demtaiwo1-eng/Stem",
+      "role": "backend-data"
+    },
+    {
+      "project": "Amala & Palm Wine Festival",
+      "repo": "demtaiwo1-eng/amalaandpalmwinefestival.github.io",
+      "role": "fullstack"
+    },
+    {
+      "project": "STEM — Engineering Room",
+      "repo": "demtaiwo1-eng/stem.github.io",
+      "role": "mobile-offline"
+    },
+    {
+      "project": "Sarafadeen Alli — backend",
+      "repo": "demtaiwo1-eng/sharafadeenalli",
+      "role": "data-intelligence"
+    },
+    {
+      "project": "Sarafadeen Alli — dashboard",
+      "repo": "demtaiwo1-eng/sharafadeenalli.github.io",
+      "role": "product-design"
+    },
+    {
+      "project": "Bimbo Adek anmbi — platform",
+      "repo": "demtaiwo1-eng/bimboadekanmbi",
+      "role": "fullstack"
+    },
+    {
+      "project": "Bimbo Adek anmbi — public site",
+      "repo": "demtaiwo1-eng/bimboadekanmbi.github.io",
+      "role": "product-design"
+    },
+    {
+      "project": "DonFedRep — application",
+      "repo": "demtaiwo1-eng/donfedrep",
+      "role": "fullstack"
+    },
+    {
+      "project": "DonFedRep — public site",
+      "repo": "demtaiwo1-eng/donfedrep.github.io",
+      "role": "product-design"
+    },
+    {
+      "project": "MacJohnzon Holiday Travels",
+      "repo": "demtaiwo1-eng/macjohnzonholidaytravels",
+      "role": "api-integration"
+    },
+    {
+      "project": "ONEC — backend and database",
+      "repo": "demtaiwo1-eng/electiononline",
+      "role": "domain-specialist"
+    },
+    {
+      "project": "ONEC — national dashboard",
+      "repo": "demtaiwo1-eng/electiononline.github.io",
+      "role": "product-design"
+    },
+    {
+      "project": "Igbajo Polytechnic Annex — application",
+      "repo": "demtaiwo1-eng/igbajopolytechnicsannex",
+      "role": "backend-data"
+    },
+    {
+      "project": "Igbajo Polytechnic Annex — public site",
+      "repo": "demtaiwo1-eng/igbajopolytechnicsannex.github.io",
+      "role": "product-design"
+    },
+    {
+      "project": "Boatswain Group",
+      "repo": "boatswaingroup/boatswaingroup.github.io",
+      "role": "fullstack"
+    }
+  ]
+}
