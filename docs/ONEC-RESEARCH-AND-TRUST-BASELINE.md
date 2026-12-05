@@ -182,3 +182,56 @@ Known gaps to close before describing ONEC as functional:
 - NIST, U.S. Election Expert Perspectives on End-to-End Verifiable Voting Systems (27 Feb 2026): https://www.nist.gov/publications/us-election-expert-perspectives-end-end-verifiable-voting-systems
 
 **Research limitation:** the INEC guidelines page lists the 2026 statutory handbook and operational PDFs, but the PDF files were not all independently retrieved and line-reviewed during this pass. The detailed operational implementation must be checked against the actual current PDF text before a production workflow is marked compliant.
+
+
+## 9. Detailed review of the 2026 INEC operational guidelines
+
+The 2026 Regulations and Guidelines for the Conduct of Elections were issued on 30 April 2026. A consolidated November 2026 edition published by PLAC reproduces the Act and the INEC guidelines; the official INEC site also publishes its 2026 political-party regulations. The following requirements were added after reviewing the consolidated operational clauses and should be converted into versioned workflow rules only after checking the official source PDF for the election in scope.
+
+### 9.1 Accreditation and polling-unit attendance
+- The Act s.47 and Guidelines clauses 15–16 require in-person voting at the polling unit where the voter is registered or assigned, with PVC/downloadable copy and BVAS authentication or another Commission-determined method.
+- Guidelines clause 20 makes BVAS use mandatory in the prescribed procedure; clause 21 defines accreditation/voting steps; clause 22 describes failed accreditation and the route to notify the Commission through the REC.
+- Clause 23 allows multiple BVAS devices in a polling unit above the Commission's threshold, but there remains one Presiding Officer and one Form EC8A result sheet for that polling unit. ONEC must therefore model device-level accreditation events separately from the polling-unit-level result record; it must not create one result per device.
+- Clause 27 and Act s.54 address assistance for voters with disabilities. ONEC must include accessible public information, accessible reporting interfaces, assistive-technology compatibility and a way to record accessibility issues without disclosing unnecessary disability details.
+
+### 9.2 Opening, materials and people allowed at the polling unit
+- Guidelines clause 19 includes introduction of the Presiding Officer, inspection and recording of sensitive-material quantities/serial numbers, checking the ballot box and zero BVAS accreditation count, explaining the process, priority queues and opening procedures.
+- Clause 17 lists the categories of people allowed at the polling unit. The app must represent INEC accreditation/appointment as an external credential and must never imply that a ONEC account grants a person access to a polling unit.
+- The separate INEC Regulations and Guidelines for Political Parties 2026 clauses 18–19 distinguish polling-unit agents, ward collation agents and agents at other collation levels. Agent assignments must be scoped to the exact level and location, with an uploaded appointment reference and an INEC-accreditation status field. ONEC must not issue the INEC identity card or accredit an agent.
+
+### 9.3 Counting, result-form and evidence chain
+- Guidelines clause 39 covers cancellation of unused ballots, sorting and counting in the presence of eligible observers/agents, treatment of rejected ballots, one recount on demand, entry of scores in figures and words, totals cross-check, signature/date/stamp, announcement, countersignature request and duplicate copies.
+- Clause 40 requires BVAS transmission of validated results and the scanned EC8A series to IReV. If upload fails, the Presiding Officer is to notify those present, notify designated supervisors/technical support, report the communication failure, and deliver BVAS plus original EC8A to the RA/Ward Collation Officer with the specified accompaniment. The guidelines then describe confirmation of transmission failure at the collation centre.
+- Clause 41 requires the EC60(E) result poster to be completed and conspicuously pasted. ONEC's evidence checklist should therefore include a separate EC60(E) observation field, without making its absence an automatic legal determination by ONEC.
+- Clause 42 addresses custody of original EC8A series and the Commission's first duplicate copy. ONEC should track custody references and hand-off evidence only where an authorised participant lawfully provides it; the platform must not claim official custody.
+- Clause 43 and clauses 44–45 address over-voting, ballot/vote discrepancies and reporting/reconciliation. ONEC may calculate and flag discrepancies for human review, but must not independently cancel a result or apply legal consequences.
+
+### 9.4 Collation rules and escalation
+- Guidelines clauses 47–49 define designated collation locations and levels; clause 50 requires reconciliation of accredited-voter totals with BVAS and party scores with the directly transmitted result. It sets out fallback sources where the immediate lower-level INEC hardcopy is unavailable and provides a cancellation path where none of the specified source records are available.
+- Clauses 52–56 establish the primacy of polling-unit forms/EC60E as building blocks, use of INEC copies where available, regeneration from lower-level records, and a process for resolving discrepancies.
+- ONEC should model this as a **read-only evidence and reconciliation workflow**: capture the source type, exact form/reference, source level, timestamp, reviewer, comparison outcome, discrepancy, referral and final official publication link. It must not substitute its own hierarchy or calculations for the Commission's collation process.
+- The prohibition on telephone calls during collation in clause 51 is a procedural rule for the designated officers. ONEC should not introduce chat, calls or notifications that encourage those officers to breach the rule; the platform should defer to the Commission's official instructions and the approved communication protocol.
+
+### 9.5 Public and party-facing features to mirror (without impersonating INEC)
+The INEC public portal exposes voter education and rights/responsibilities, voter registration and verification services, polling-unit identification, official results, political-party and candidate lists, election updates, state/LGA office information, the Electoral Operations Support Centre, Electoral Risk Management and Registration Area Centre references. ONEC should provide a curated directory of these services, source timestamps, change alerts and contextual guides, while opening the official INEC destination for statutory transactions.
+
+The ONEC public directory and partner workspaces should be built around:
+- Election calendar and authoritative notice links.
+- Polling-unit and jurisdiction directory with source/version metadata.
+- Candidate and party directory sourced from official publications and court-order updates.
+- Observer/party-agent deployment by authorised role and location.
+- Election-day checklist and materials inspection record.
+- Accessibility and voter assistance information.
+- Result-form evidence intake, EC60(E) poster observation and duplicate-copy references.
+- Upload/transmission exception tracking and formal escalation records.
+- Collation discrepancy review and source comparison.
+- Incident, petition and post-election document-request tracking.
+
+## 10. Additional primary references reviewed
+- INEC, Regulations and Guidelines for the Conduct of Elections (2026) landing page: https://inecnigeria.org/elections/guidelines
+- INEC, Regulations and Guidelines for Political Parties (2026), including clauses 18–19 on agent roles and accreditation: https://inecnigeria.org/documents/parties/Regulations-and-Guidelines-2026_UPDATED.pdf
+- PLAC, Electoral Act 2026 including INEC Regulations and Guidelines for the Conduct of Elections (2026), first print November 2026. This is a secondary publisher's reproduction of the official texts: https://placng.org/i/wp-content/uploads/2026/12/Electoral-Act-2026-Including-INEC-Regulations-and-Guidelines-for-the-Conduct-of-Elections-2026.pdf
+- INEC, public services and election information portal: https://www.inecnigeria.org/
+- INEC Chairman's speech on result management validation safeguards (25 February 2026): https://wp1.inecnigeria.org/speech-by-the-chairman-independent-national-electoral-commission-inec-prof-joash-o-amupitan-san-at-the-meeting-with-resident-electoral-commissioners-recs-wednesday-25th-february-2026-and-sw/
+
+**Important version-control rule:** election procedures can be amended or supplemented. Every ONEC election workspace must pin the actual applicable INEC guideline/manual version and effective date. Do not reuse the 2026 procedure automatically for another jurisdiction or a later Nigerian election without a legal and operational change review.
